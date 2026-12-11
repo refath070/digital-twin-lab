@@ -1,0 +1,28 @@
+.editor { max-width: 920px; }
+.editor h1 { font-size: clamp(3rem, 8vw, 5.5rem); }
+.editor p { max-width: 650px; }
+.editor-bar { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; padding: 20px 0; }
+.editor label { display: grid; gap: 5px; font-weight: 700; }
+.editor .import input { max-width: 240px; }
+.editor button { cursor: pointer; }
+.editor select, .editor input, .editor textarea, .editor button { font: inherit; border: 1px solid #8caa97; border-radius: 5px; padding: 8px 10px; background: white; color: var(--ink); min-height: 44px; }
+.editor textarea { resize: vertical; min-height: 82px; }
+.editor .download { background: #1f523e; color: white; font-weight: 700; }
+.editor fieldset { display: grid; gap: 14px; border: 1px solid var(--line); padding: 16px; border-radius: 6px; margin: 12px 0; min-width: 0; }
+.editor legend { font-weight: 700; }
+.editor fieldset button { justify-self: start; }
+#status { color: #214e38; font-weight: 700; }
+
+.photo-editor { display: grid; justify-items: start; gap: 10px; min-width: 0; }
+.photo-editor img { width: 100px; height: 100px; object-fit: cover; border-radius: 10px; }
+.photo-editor input { max-width: min(100%, 270px); }
+.editor h1 { max-width: none; }
+.publish-panel { margin-top: 24px; padding: clamp(16px, 3vw, 26px); border: 1px solid var(--line); border-radius: 12px; background: #edf3e9; }
+.publish-panel h2 { font-size: 2.2rem; margin: 0 0 16px; }
+.connection-fields { display: grid; grid-template-columns: 1.2fr .65fr 1.2fr; gap: 12px; }
+.connection-fields input { width: 100%; min-width: 0; }
+#token-help { margin-top: 10px; color: var(--muted); }
+.publish-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.editor button:disabled { opacity: .55; cursor: default; }
+#publish-status:not(:empty) { margin-top: 12px; }
+@media (max-width: 570px) { .connection-fields { grid-template-columns: 1fr; } }
