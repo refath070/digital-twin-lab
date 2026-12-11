@@ -149,7 +149,7 @@ add.addEventListener("click", () => {
   entries.lastElementChild.querySelector("input").focus();
 });
 
-function replaceEditorContent(source) {
+function parseEditorContent(source) {
   const imported = JSON.parse(source.trim().replace(/^window\.LAB_CONTENT\s*=\s*/, "").replace(/;$/, ""));
   const normalized = {};
   for (const [key, [, fields]] of Object.entries(sections)) {
@@ -165,7 +165,11 @@ function replaceEditorContent(source) {
       return { ...clean, title: entry.title };
     });
   }
-  Object.assign(data, normalized);
+  return normalized;
+}
+
+function replaceEditorContent(source) {
+  Object.assign(data, parseEditorContent(source));
   render();
 }
 

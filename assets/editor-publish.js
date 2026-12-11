@@ -52,8 +52,8 @@ function githubHelp(error) {
 }
 
 connectButton.addEventListener("click", async () => {
-  if (pendingPhotos || importingContent || JSON.stringify(data) !== savedDraft) {
-    publishStatus.textContent = "This tab has a draft. Download a backup and reopen the editor to connect without losing it.";
+  if (pendingPhotos || importingContent) {
+    publishStatus.textContent = "Wait for the file to finish loading before connecting.";
     return;
   }
   const repository = repositoryField.value.trim();
@@ -72,10 +72,21 @@ connectButton.addEventListener("click", async () => {
     if (file.type !== "file" || !/^[a-f0-9]{40}$/.test(file.sha)) throw new Error("Missing file version");
     const blob = file.encoding === "base64" ? file : await githubRequest(connection, "/git/blobs/" + file.sha);
     const decoded = new TextDecoder().decode(Uint8Array.from(atob(blob.content), (character) => character.charCodeAt(0)));
-    replaceEditorContent(decoded);
+    const remoteContent = parseEditorContent(decoded);
+    const hasDraft = JSON.stringify(data) !== savedDraft;
+    if (hasDraft && JSON.stringify(remoteContent) !== JSON.stringify(parseEditorContent(savedDraft))) {
+      publishStatus.textContent = "GitHub has newer content. Download your draft, open a fresh editor tab, and connect there. Reapply your edits to the latest content before publishing.";
+      return;
+    }
+    if (!hasDraft) {
+      Object.assign(data, remoteContent);
+      render();
+      savedDraft = JSON.stringify(data);
+    }
     githubConnection = { ...connection, sha: file.sha };
-    savedDraft = JSON.stringify(data);
-    publishStatus.textContent = "Connected to " + repository + " (" + branch + "). Edit your content, then select Update website.";
+    publishStatus.textContent = hasDraft
+      ? "Connected to " + repository + " (" + branch + "). Your draft is ready to publish. Select Update website."
+      : "Connected to " + repository + " (" + branch + "). Edit your content, then select Update website.";
   } catch (error) {
     publishStatus.textContent = githubHelp(error) || "Could not load lab content. Check your connection and make sure assets/content.js contains valid lab content.";
   } finally {
